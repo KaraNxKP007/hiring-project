@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hiring Workflow Research Study</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .presentation-container {
+            width: 100%;
+            max-width: 1000px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+        
+        .slide {
+            display: none;
+            padding: 60px 50px;
+            min-height: 600px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            animation: slideIn 0.5s ease-in-out;
+        }
+        
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        /* Slide color schemes */
+        .slide-1 { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .slide-2 { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .slide-3 { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+        .slide-4 { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+        .slide-5 { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+        .slide-6 { background: linear-gradient(135deg, #30cfd0 0%, #330867 100%); }
+        .slide-7 { background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); }
+        .slide-8 { background: linear-gradient(135deg, #ff9a56 0%, #ff6a88 100%); }
+        .slide-9 { background: linear-gradient(135deg, #2e2e78 0%, #662d8c 100%); }
+        .slide-10 { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        
+        .slide h1 {
+            font-size: 3.5em;
+            margin-bottom: 30px;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+        
+        .slide h2 {
+            font-size: 2.8em;
+            margin-bottom: 40px;
+            font-weight: 700;
+        }
+        
+        .slide-1 h1, .slide-1 h2,
+        .slide-6 h1, .slide-6 h2,
+        .slide-9 h1, .slide-9 h2,
+        .slide-10 h1, .slide-10 h2 {
+            color: white;
+        }
+        
+        .slide-2 h2, .slide-3 h2, .slide-4 h2,
+        .slide-5 h2, .slide-7 h2, .slide-8 h2 {
+            color: #333;
+        }
+        
+        .slide-1 p, .slide-6 p, .slide-9 p, .slide-10 p {
+            color: rgba(255, 255, 255, 0.95);
+        }
+        
+        .slide-2 p, .slide-3 p, .slide-4 p,
+        .slide-5 p, .slide-7 p, .slide-8 p {
+            color: #333;
+        }
+        
+        .subtitle {
+            font-size: 1.3em;
+            margin-top: 20px;
+            opacity: 0.95;
+        }
+        
+        .content-box {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 25px;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            margin: 15px 0;
+        }
+        
+        .content-list {
+            list-style: none;
+            font-size: 1.1em;
+            line-height: 1.8;
+        }
+        
+        .content-list li {
+            margin: 12px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+        
+        .content-list li:before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            font-size: 1.5em;
+            opacity: 0.8;
+        }
+        
+        .insight-box {
+            background: rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            border-left: 4px solid rgba(255, 255, 255, 0.5);
+            margin-top: 20px;
+            border-radius: 8px;
+            font-style: italic;
+        }
+        
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .profile-card {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 20px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .profile-card strong {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 1.1em;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background: #f5f7fa;
+            gap: 20px;
+        }
+        
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+        
+        button:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .slide-counter {
+            font-weight: 600;
+            color: #667eea;
+            font-size: 1.1em;
+        }
+        
+        .footer {
+            font-size: 0.9em;
+            opacity: 0.8;
+            margin-top: 30px;
+        }
+        
+        .stat-box {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .stat-item {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .stat-item strong {
+            display: block;
+            font-size: 1.3em;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- SLIDE 1: TITLE -->
+        <div class="slide slide-1 active">
+            <div>
+                <h1>Hiring Workflow Research Study</h1>
+                <h2 style="font-size: 2.2em; font-weight: 400; margin-bottom: 50px;">Insights & Analysis</h2>
+                <p style="font-size: 1.5em; margin-top: 40px;">by Karan Pratap</p>
+            </div>
+            <div class="footer" style="color: rgba(255, 255, 255, 0.8);">
+                AI Engineer Intern Assessment
+            </div>
+        </div>
+
+        <!-- SLIDE 2: SURVEY OVERVIEW -->
+        <div class="slide slide-2">
+            <h2>Survey Overview</h2>
+            <div class="stat-box">
+                <div class="stat-item">
+                    <strong>4</strong>
+                    <span>Total Participants</span>
+                </div>
+                <div class="stat-item">
+                    <strong>4</strong>
+                    <span>Industries Represented</span>
+                </div>
+            </div>
+            <div class="content-box">
+                <ul class="content-list">
+                    <li><strong>Roles:</strong> HRBP, HR Executive, Senior Recruiter, Hiring Lead</li>
+                    <li><strong>Industries:</strong> Corporate, Tech Startup, HR, Consulting</li>
+                    <li><strong>Experience Range:</strong> 0–10 years across participants</li>
+                    <li><strong>Purpose:</strong> Understand hiring workflows, challenges & expectations from AI</li>
+                    <li><strong>Method:</strong> Direct research-based conversations</li>
+                </ul>
+            </div>
+            <div class="insight-box">
+                Diverse experience ensures both junior & senior hiring perspectives
+            </div>
+        </div>
+
+        <!-- SLIDE 3: PARTICIPANT PROFILES -->
+        <div class="slide slide-3">
+            <h2>Participant Profiles</h2>
+            <div class="profile-grid">
+                <div class="profile-card">
+                    <strong>👤 HR Intern</strong>
+                    <span>HRBP, Reliance</span><br>
+                    <span style="font-size: 0.9em;">0–1 yrs experience</span>
+                </div>
+                <div class="profile-card">
+                    <strong>👤 HR Executive</strong>
+                    <span>Neural Web</span><br>
+                    <span style="font-size: 0.9em;">1–3 yrs experience</span>
+                </div>
+                <div class="profile-card">
+                    <strong>👤 Senior Recruiter</strong>
+                    <span>TechCorp Solutions</span><br>
+                    <span style="font-size: 0.9em;">5–10 yrs experience</span>
+                </div>
+                <div class="profile-card">
+                    <strong>👤 Founder & Hiring Lead</strong>
+                    <span>StartX Labs</span><br>
+                    <span style="font-size: 0.9em;">3–5 yrs experience</span>
+                </div>
+            </div>
+            <div class="insight-box" style="margin-top: 30px;">
+                📊 Balanced mix ensures we capture perspectives from both established companies and startups
+            </div>
+        </div>
+
+        <!-- SLIDE 4: TIME-CONSUMING TASKS -->
+        <div class="slide slide-4">
+            <h2>Most Time-Consuming Hiring Tasks</h2>
+            <div class="content-box">
+                <ul class="content-list">
+                    <li>📄 <strong>Sourcing candidates</strong></li>
+                    <li>📋 <strong>Resume screening</strong></li>
+                    <li>✅ <strong>Shortlisting suitable candidates</strong></li>
+                    <li>💬 <strong>Candidate communication</strong></li>
+                    <li>📅 <strong>Interview coordination</strong></li>
+                </ul>
+            </div>
+            <div class="insight-box">
+                🔍 Resume screening & shortlisting dominate workload across all participants — these are the biggest time drains
+            </div>
+        </div>
+
+        <!-- SLIDE 5: RESUME SCREENING CHALLENGES -->
+        <div class="slide slide-5">
+            <h2>Resume Screening Challenges</h2>
+            <div class="content-box">
+                <ul class="content-list">
+                    <li>❌ Improper or poorly structured resumes</li>
+                    <li>📈 Exaggerated skills & inflated qualifications</li>
+                    <li>🔁 Too many similar profiles (high noise)</li>
+                    <li>📊 Large applicant volume exceeds capacity</li>
+                    <li>🎯 Role requirements vary significantly by department</li>
+                </ul>
+            </div>
+            <div class="insight-box">
+                ⚠️ Key Issue: Recruiters find it extremely hard to filter genuine skill-fit candidates quickly
+            </div>
+        </div>
+
+        <!-- SLIDE 6: RECURRING PAIN POINTS -->
+        <div class="slide slide-6">
+            <h2>Recurring Pain Points</h2>
+            <div class="content-box">
+                <ul class="content-list">
+                    <li>Irrelevant resumes flooding the system</li>
+                    <li>Over-exaggerated profiles & false claims</li>
+                    <li>Difficulty verifying real skill levels</li>
+                    <li>High volume → low signal ratio</li>
+                    <li>Interview bottlenecks (coordination + delays)</li>
+                    <li>Candidates copying answers or misusing AI</li>
+                </ul>
+            </div>
+            <div class="insight-box">
+                💡 Pattern: Trust & verification are the core pain points, not volume alone
+            </div>
+        </div>
+
+        <!-- SLIDE 7: TOOLS USED IN HIRING -->
+        <div class="slide slide-7">
+            <h2>Tools Recruiters Currently Use</h2>
+            <div class="content-box">
+                <ul class="content-list">
+                    <li>🔗 LinkedIn & Naukri (sourcing)</li>
+                    <li>⚙️ ATS Tools (Greenhouse, Lever)</li>
+                    <li>🤝 Referral networks</li>
+                    <li>🎓 Internshala & AngelList (for specific roles)</li>
+                    <li>🏢 Internal company tools & databases</li>
+                </ul>
+            </div>
+            <div class="insight-box">
+                📌 Observation: Tools are widely used, but they do NOT directly solve the core skill-match problem
+            </div>
+        </div>
+
+        <!-- SLIDE 8: MISSING FEATURES -->
+        <div class="slide slide-8">
+            <h2>Missing Features in Hiring Tools</h2>
+            <div class="content-box">
+                <ul class="content-list">
+                    <li>✓ Accurate skill verification mechanisms</li>
+                    <li>✓ Smarter resume parsing & structuring</li>
+                    <li>✓ AI-based fraud/exaggeration detection</li>
+                    <li>✓ Better candidate ranking & prioritization</li>
+                    <li>✓ Automated job-role match scoring</li>
+                    <li>✓ Duplicate resume detection</li>
+                    <li>✓ Context-aware filtering (domain-based relevance)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SLIDE 9: WHERE AI CAN HELP -->
+        <div class="slide slide-9">
+            <h2>Where AI Can Make an Impact</h2>
+            <div class="content-box">
+                <ul class="content-list">
+                    <li>🤖 Resume screening & parsing</li>
+                    <li>🔗 Skill matching & job-role alignment</li>
+                    <li>📊 Candidate ranking & prioritization</li>
+                    <li>❓ Screening Q&A evaluation</li>
+                    <li>📈 Workflow analytics (bottleneck identification)</li>
+                    <li>🚩 Red-flag detection (copied content, exaggeration)</li>
+                </ul>
+            </div>
+            <div class="insight-box">
+                💭 Key Finding: Recruiters prefer AI as an assistant, not as a replacement for human judgment
+            </div>
+        </div>
+
+        <!-- SLIDE 10: CORE INSIGHTS SUMMARY -->
+        <div class="slide slide-10">
+            <h2>Core Insights & Findings</h2>
+            <div class="content-box">
+                <ul class="content-list">
+                    <li>🔴 Resume screening is the #1 universal bottleneck</li>
+                    <li>🔴 Skill exaggeration is the top recruiter frustration</li>
+                    <li>🟡 Current tools fail to understand job-role context deeply</li>
+                    <li>🟡 Recruiters want smarter, not more complex systems</li>
+                    <li>🟢 AI matching, scoring & verification = highest impact area</li>
+                    <li>🟢 Human judgment remains essential for final decisions</li>
+                </ul>
+            </div>
+            <div class="insight-box">
+                🎯 Recommendation: Build AI that augments recruiter decisions, focusing on skill verification & matching
+            </div>
+        </div>
+
+        <!-- CONTROLS -->
+        <div class="controls">
+            <button id="prevBtn" onclick="changeSlide(-1)">← Previous</button>
+            <span class="slide-counter"><span id="currentSlide">1</span> / <span id="totalSlides">10</span></span>
+            <button id="nextBtn" onclick="changeSlide(1)">Next →</button>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 10;
+
+        function showSlide(n) {
+            const slides = document.querySelectorAll('.slide');
+            
+            if (n > totalSlides) currentSlide = totalSlides;
+            if (n < 1) currentSlide = 1;
+            
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[currentSlide - 1].classList.add('active');
+            
+            document.getElementById('currentSlide').textContent = currentSlide;
+            document.getElementById('prevBtn').disabled = currentSlide === 1;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides;
+        }
+
+        function changeSlide(n) {
+            currentSlide += n;
+            showSlide(currentSlide);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+            if (e.key === 'ArrowRight') changeSlide(1);
+        });
+
+        showSlide(currentSlide);
+    </script>
+</body>
+</html>
